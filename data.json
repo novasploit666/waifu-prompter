@@ -1,0 +1,751 @@
+{
+  "project": "Waifu Prompter",
+  "version": 1,
+  "prefix": "Create an anime illustration of an adult woman",
+  "separator": "; ",
+  "suffix": "fully clothed, tasteful artistic composition",
+  "negativePrompt": "blurry, low quality, distorted anatomy, extra fingers, watermark, text",
+  "dropdowns": [
+    {
+      "id": "age",
+      "label": "Age",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Adult woman aged 25\u201334",
+          "value": "Adult woman aged 25\u201334"
+        },
+        {
+          "label": "Mature adult woman aged 35\u201345",
+          "value": "Mature adult woman aged 35\u201345"
+        },
+        {
+          "label": "Adult woman aged 46\u201360",
+          "value": "Adult woman aged 46\u201360"
+        }
+      ]
+    },
+    {
+      "id": "archetype",
+      "label": "Archetype",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Elegant lady",
+          "value": "Elegant lady"
+        },
+        {
+          "label": "Fantasy queen",
+          "value": "Fantasy queen"
+        },
+        {
+          "label": "Intellectual librarian",
+          "value": "Intellectual librarian"
+        },
+        {
+          "label": "Confident businesswoman",
+          "value": "Confident businesswoman"
+        }
+      ]
+    },
+    {
+      "id": "body_type",
+      "label": "Body type",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Curvy hourglass figure",
+          "value": "Curvy hourglass figure"
+        },
+        {
+          "label": "Athletic figure",
+          "value": "Athletic figure"
+        },
+        {
+          "label": "Soft rounded figure",
+          "value": "Soft rounded figure"
+        },
+        {
+          "label": "Slender figure",
+          "value": "Slender figure"
+        }
+      ]
+    },
+    {
+      "id": "bust_size",
+      "label": "Bust size",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Small bust",
+          "value": "Small bust"
+        },
+        {
+          "label": "Medium bust",
+          "value": "Medium bust"
+        },
+        {
+          "label": "Full bust",
+          "value": "Full bust"
+        }
+      ]
+    },
+    {
+      "id": "height",
+      "label": "Height",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Petite adult stature",
+          "value": "Petite adult stature"
+        },
+        {
+          "label": "Average height",
+          "value": "Average height"
+        },
+        {
+          "label": "Tall stature",
+          "value": "Tall stature"
+        }
+      ]
+    },
+    {
+      "id": "skin_tone",
+      "label": "Skin tone",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Fair skin",
+          "value": "Fair skin"
+        },
+        {
+          "label": "Warm olive skin",
+          "value": "Warm olive skin"
+        },
+        {
+          "label": "Deep brown skin",
+          "value": "Deep brown skin"
+        },
+        {
+          "label": "Tan skin",
+          "value": "Tan skin"
+        }
+      ]
+    },
+    {
+      "id": "face_shape",
+      "label": "Face shape",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Oval face",
+          "value": "Oval face"
+        },
+        {
+          "label": "Heart-shaped face",
+          "value": "Heart-shaped face"
+        },
+        {
+          "label": "Round face",
+          "value": "Round face"
+        },
+        {
+          "label": "Angular face",
+          "value": "Angular face"
+        }
+      ]
+    },
+    {
+      "id": "facial_maturity",
+      "label": "Facial maturity",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Refined mature features",
+          "value": "Refined mature features"
+        },
+        {
+          "label": "Soft adult facial features",
+          "value": "Soft adult facial features"
+        }
+      ]
+    },
+    {
+      "id": "expression",
+      "label": "Expression",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Gentle smile",
+          "value": "Gentle smile"
+        },
+        {
+          "label": "Confident smile",
+          "value": "Confident smile"
+        },
+        {
+          "label": "Serene expression",
+          "value": "Serene expression"
+        },
+        {
+          "label": "Playful smile",
+          "value": "Playful smile"
+        }
+      ]
+    },
+    {
+      "id": "eye_shape",
+      "label": "Eye shape",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Almond-shaped eyes",
+          "value": "Almond-shaped eyes"
+        },
+        {
+          "label": "Half-lidded eyes",
+          "value": "Half-lidded eyes"
+        },
+        {
+          "label": "Round eyes",
+          "value": "Round eyes"
+        }
+      ]
+    },
+    {
+      "id": "eye_color",
+      "label": "Eye color",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Warm brown eyes",
+          "value": "Warm brown eyes"
+        },
+        {
+          "label": "Emerald green eyes",
+          "value": "Emerald green eyes"
+        },
+        {
+          "label": "Violet eyes",
+          "value": "Violet eyes"
+        },
+        {
+          "label": "Ice blue eyes",
+          "value": "Ice blue eyes"
+        },
+        {
+          "label": "Amber eyes",
+          "value": "Amber eyes"
+        }
+      ]
+    },
+    {
+      "id": "hair_color",
+      "label": "Hair color",
+      "template": "{value} hair",
+      "options": [
+        {
+          "label": "Dark brunette",
+          "value": "Dark brunette"
+        },
+        {
+          "label": "Silver white",
+          "value": "Silver white"
+        },
+        {
+          "label": "Golden blonde",
+          "value": "Golden blonde"
+        },
+        {
+          "label": "Midnight black",
+          "value": "Midnight black"
+        },
+        {
+          "label": "Crimson red",
+          "value": "Crimson red"
+        },
+        {
+          "label": "Lavender",
+          "value": "Lavender"
+        }
+      ]
+    },
+    {
+      "id": "hairstyle",
+      "label": "Hairstyle",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Loose wavy updo",
+          "value": "Loose wavy updo"
+        },
+        {
+          "label": "Braided bun",
+          "value": "Braided bun"
+        },
+        {
+          "label": "Straight hair",
+          "value": "Straight hair"
+        },
+        {
+          "label": "Soft curls",
+          "value": "Soft curls"
+        },
+        {
+          "label": "Ponytail",
+          "value": "Ponytail"
+        }
+      ]
+    },
+    {
+      "id": "hair_length",
+      "label": "Hair length",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Short hair",
+          "value": "Short hair"
+        },
+        {
+          "label": "Shoulder-length hair",
+          "value": "Shoulder-length hair"
+        },
+        {
+          "label": "Long hair",
+          "value": "Long hair"
+        }
+      ]
+    },
+    {
+      "id": "personality",
+      "label": "Personality",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Warm and affectionate",
+          "value": "Warm and affectionate"
+        },
+        {
+          "label": "Elegant and mysterious",
+          "value": "Elegant and mysterious"
+        },
+        {
+          "label": "Calm and intellectual",
+          "value": "Calm and intellectual"
+        },
+        {
+          "label": "Regal and confident",
+          "value": "Regal and confident"
+        }
+      ]
+    },
+    {
+      "id": "upper_outfit",
+      "label": "Upper outfit",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Cream ribbed top",
+          "value": "Cream ribbed top"
+        },
+        {
+          "label": "Burgundy cardigan",
+          "value": "Burgundy cardigan"
+        },
+        {
+          "label": "Silk blouse",
+          "value": "Silk blouse"
+        },
+        {
+          "label": "Tailored jacket",
+          "value": "Tailored jacket"
+        }
+      ]
+    },
+    {
+      "id": "lower_outfit",
+      "label": "Lower outfit",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Long skirt",
+          "value": "Long skirt"
+        },
+        {
+          "label": "Tailored trousers",
+          "value": "Tailored trousers"
+        },
+        {
+          "label": "Pleated skirt",
+          "value": "Pleated skirt"
+        },
+        {
+          "label": "Wide-leg pants",
+          "value": "Wide-leg pants"
+        }
+      ]
+    },
+    {
+      "id": "full_outfit",
+      "label": "Full outfit",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Embroidered evening gown",
+          "value": "Embroidered evening gown"
+        },
+        {
+          "label": "Traditional kimono",
+          "value": "Traditional kimono"
+        },
+        {
+          "label": "Business suit",
+          "value": "Business suit"
+        },
+        {
+          "label": "Fantasy royal gown",
+          "value": "Fantasy royal gown"
+        }
+      ]
+    },
+    {
+      "id": "footwear",
+      "label": "Footwear",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Elegant heels",
+          "value": "Elegant heels"
+        },
+        {
+          "label": "Ankle boots",
+          "value": "Ankle boots"
+        },
+        {
+          "label": "Flat shoes",
+          "value": "Flat shoes"
+        }
+      ]
+    },
+    {
+      "id": "accessories",
+      "label": "Accessories",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Gold earrings and pendant",
+          "value": "Gold earrings and pendant"
+        },
+        {
+          "label": "Pearl necklace",
+          "value": "Pearl necklace"
+        },
+        {
+          "label": "Floral hairpin",
+          "value": "Floral hairpin"
+        },
+        {
+          "label": "Glasses",
+          "value": "Glasses"
+        }
+      ]
+    },
+    {
+      "id": "body_pose",
+      "label": "Body pose",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Chin resting on hand",
+          "value": "Chin resting on hand"
+        },
+        {
+          "label": "Back-facing pose looking over shoulder",
+          "value": "Back-facing pose looking over shoulder"
+        },
+        {
+          "label": "Elegant standing pose",
+          "value": "Elegant standing pose"
+        },
+        {
+          "label": "Seated on sofa",
+          "value": "Seated on sofa"
+        }
+      ]
+    },
+    {
+      "id": "hand_pose",
+      "label": "Hand pose",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Hand resting on desk",
+          "value": "Hand resting on desk"
+        },
+        {
+          "label": "Holding a teacup",
+          "value": "Holding a teacup"
+        },
+        {
+          "label": "Hands loosely clasped",
+          "value": "Hands loosely clasped"
+        }
+      ]
+    },
+    {
+      "id": "gaze_direction",
+      "label": "Gaze direction",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Looking toward viewer",
+          "value": "Looking toward viewer"
+        },
+        {
+          "label": "Looking into distance",
+          "value": "Looking into distance"
+        },
+        {
+          "label": "Looking sideways",
+          "value": "Looking sideways"
+        }
+      ]
+    },
+    {
+      "id": "camera_angle",
+      "label": "Camera angle",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Eye level",
+          "value": "Eye level"
+        },
+        {
+          "label": "Three-quarter view",
+          "value": "Three-quarter view"
+        },
+        {
+          "label": "Slightly elevated angle",
+          "value": "Slightly elevated angle"
+        }
+      ]
+    },
+    {
+      "id": "framing",
+      "label": "Framing",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Close-up portrait",
+          "value": "Close-up portrait"
+        },
+        {
+          "label": "Waist-up portrait",
+          "value": "Waist-up portrait"
+        },
+        {
+          "label": "Full-body portrait",
+          "value": "Full-body portrait"
+        }
+      ]
+    },
+    {
+      "id": "perspective",
+      "label": "Perspective",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Natural perspective",
+          "value": "Natural perspective"
+        },
+        {
+          "label": "Cinematic portrait perspective",
+          "value": "Cinematic portrait perspective"
+        }
+      ]
+    },
+    {
+      "id": "art_style",
+      "label": "Art style",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Detailed anime illustration",
+          "value": "Detailed anime illustration"
+        },
+        {
+          "label": "Retro anime",
+          "value": "Retro anime"
+        },
+        {
+          "label": "Painterly anime",
+          "value": "Painterly anime"
+        },
+        {
+          "label": "Modern anime key visual",
+          "value": "Modern anime key visual"
+        }
+      ]
+    },
+    {
+      "id": "shading_style",
+      "label": "Shading style",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Soft cel shading",
+          "value": "Soft cel shading"
+        },
+        {
+          "label": "Painterly shading",
+          "value": "Painterly shading"
+        },
+        {
+          "label": "Clean cel shading",
+          "value": "Clean cel shading"
+        }
+      ]
+    },
+    {
+      "id": "detail_level",
+      "label": "Detail level",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Highly detailed",
+          "value": "Highly detailed"
+        },
+        {
+          "label": "Minimal clean linework",
+          "value": "Minimal clean linework"
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Cozy luxury apartment",
+          "value": "Cozy luxury apartment"
+        },
+        {
+          "label": "Moonlit palace",
+          "value": "Moonlit palace"
+        },
+        {
+          "label": "Private library",
+          "value": "Private library"
+        },
+        {
+          "label": "Cherry blossom garden",
+          "value": "Cherry blossom garden"
+        },
+        {
+          "label": "Rainy cafe",
+          "value": "Rainy cafe"
+        }
+      ]
+    },
+    {
+      "id": "time_of_day",
+      "label": "Time of day",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Golden hour",
+          "value": "Golden hour"
+        },
+        {
+          "label": "Night",
+          "value": "Night"
+        },
+        {
+          "label": "Morning",
+          "value": "Morning"
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "label": "Weather",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Clear sky",
+          "value": "Clear sky"
+        },
+        {
+          "label": "Gentle rain",
+          "value": "Gentle rain"
+        },
+        {
+          "label": "Snowfall",
+          "value": "Snowfall"
+        }
+      ]
+    },
+    {
+      "id": "lighting",
+      "label": "Lighting",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Soft cinematic lighting",
+          "value": "Soft cinematic lighting"
+        },
+        {
+          "label": "Warm ambient lighting",
+          "value": "Warm ambient lighting"
+        },
+        {
+          "label": "Moonlit rim lighting",
+          "value": "Moonlit rim lighting"
+        }
+      ]
+    },
+    {
+      "id": "mood",
+      "label": "Mood",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Cozy and serene",
+          "value": "Cozy and serene"
+        },
+        {
+          "label": "Sophisticated and mysterious",
+          "value": "Sophisticated and mysterious"
+        },
+        {
+          "label": "Dreamy and romantic",
+          "value": "Dreamy and romantic"
+        }
+      ]
+    },
+    {
+      "id": "color_palette",
+      "label": "Color palette",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Warm burgundy and cream",
+          "value": "Warm burgundy and cream"
+        },
+        {
+          "label": "Black and gold",
+          "value": "Black and gold"
+        },
+        {
+          "label": "Pastel lavender",
+          "value": "Pastel lavender"
+        },
+        {
+          "label": "Cool blue and silver",
+          "value": "Cool blue and silver"
+        }
+      ]
+    }
+  ]
+}
