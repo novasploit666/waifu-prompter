@@ -12,16 +12,16 @@
       "template": "{value}",
       "options": [
         {
-          "label": "Adult woman aged 25\u201334",
-          "value": "Adult woman aged 25\u201334"
+          "label": "Adult woman aged 25–34",
+          "value": "Adult woman aged 25–34"
         },
         {
-          "label": "Mature adult woman aged 35\u201345",
-          "value": "Mature adult woman aged 35\u201345"
+          "label": "Mature adult woman aged 35–45",
+          "value": "Mature adult woman aged 35–45"
         },
         {
-          "label": "Adult woman aged 46\u201360",
-          "value": "Adult woman aged 46\u201360"
+          "label": "Adult woman aged 46–60",
+          "value": "Adult woman aged 46–60"
         }
       ]
     },
@@ -747,5 +747,7 @@
         }
       ]
     }
-  ]
+  ],
+  "appId": "com.waifuprompter.dataset",
+  "schemaVersion": 1
 }
