@@ -3,12 +3,15 @@ on:
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: appimage-public-release
+  cancel-in-progress: false
 jobs:
   build:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
       - uses: dtolnay/rust-toolchain@stable
@@ -29,8 +32,46 @@ jobs:
           cp "${files[0]}" "release-assets/Waifu-Prompter-${version}-x86_64.AppImage"
           cd release-assets
           sha256sum *.AppImage > SHA256SUMS
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v5
         with:
           name: waifu-appimage
           path: release-assets/
           if-no-files-found: error
+  publish:
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: waifu-appimage
+          path: release-assets
+      - name: Publish public release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(jq -er .version package.json)
+          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$version" = "$(jq -er .version src-tauri/tauri.conf.json)"
+          tag="v$version"
+          asset="Waifu-Prompter-${version}-x86_64.AppImage"
+          (cd release-assets && sha256sum -c SHA256SUMS && test -s "$asset")
+          if gh release view "$tag" --json isDraft >/dev/null 2>&1; then
+            echo "Release $tag already exists. Refusing to overwrite it."
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            git fetch origin "refs/tags/$tag:refs/tags/$tag"
+            test "$(git rev-parse "$tag^{commit}")" = "$GITHUB_SHA"
+          else
+            status=$?
+            test "$status" -eq 2
+            git tag "$tag" "$GITHUB_SHA"
+            git push origin "refs/tags/$tag"
+          fi
+          gh release create "$tag" "release-assets/$asset" release-assets/SHA256SUMS \
+            --verify-tag --title "Waifu Prompter $tag" --generate-notes
