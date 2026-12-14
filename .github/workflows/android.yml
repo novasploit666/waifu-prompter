@@ -1,0 +1,93 @@
+name: Build Android
+on:
+  workflow_dispatch:
+    inputs:
+      signed_release:
+        description: Use persistent release signing key (requires repository secrets)
+        type: boolean
+        default: false
+  workflow_call:
+    inputs:
+      signed_release:
+        type: boolean
+        default: false
+    secrets:
+      ANDROID_KEYSTORE_BASE64:
+        required: false
+      ANDROID_KEYSTORE_PASSWORD:
+        required: false
+      ANDROID_KEY_ALIAS:
+        required: false
+      ANDROID_KEY_PASSWORD:
+        required: false
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android
+      - name: Install Android SDK and NDK
+        run: |
+          sdkmanager 'platforms;android-35' 'platforms;android-36' 'build-tools;36.0.0' 'ndk;28.2.13676358'
+          echo "NDK_HOME=$ANDROID_HOME/ndk/28.2.13676358" >> "$GITHUB_ENV"
+      - run: npm ci
+      - run: npm test
+      - run: npm run android:prepare
+      - name: Build APK
+        env:
+          RELEASE_SIGNING: ${{ inputs.signed_release }}
+        run: |
+          if [[ "$RELEASE_SIGNING" == true ]]; then
+            npm run tauri -- android build --apk --target aarch64
+          else
+            npm run tauri -- android build --apk --target aarch64 --debug
+          fi
+      - name: Verify or sign APK
+        env:
+          RELEASE_SIGNING: ${{ inputs.signed_release }}
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(node -p 'require("./package.json").version')
+          tools="$ANDROID_HOME/build-tools/36.0.0"
+          mkdir release-assets
+          if [[ "$RELEASE_SIGNING" == true ]]; then
+            : "${ANDROID_KEYSTORE_BASE64:?Missing release keystore}" "${ANDROID_KEYSTORE_PASSWORD:?Missing keystore password}" "${ANDROID_KEY_ALIAS:?Missing key alias}" "${ANDROID_KEY_PASSWORD:?Missing key password}"
+            mapfile -t apks < <(find src-tauri/gen/android/app/build/outputs/apk -name '*unsigned.apk' -type f)
+            test "${#apks[@]}" -eq 1
+            keyfile=$(mktemp)
+            trap 'rm -f "$keyfile"' EXIT
+            chmod 600 "$keyfile"
+            printf '%s' "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keyfile"
+            "$tools/zipalign" -P 16 -f 4 "${apks[0]}" "$RUNNER_TEMP/aligned.apk"
+            asset="Waifu-Prompter-$version-android-arm64.apk"
+            "$tools/apksigner" sign --ks "$keyfile" --ks-key-alias "$ANDROID_KEY_ALIAS" --ks-pass env:ANDROID_KEYSTORE_PASSWORD --key-pass env:ANDROID_KEY_PASSWORD --out "release-assets/$asset" "$RUNNER_TEMP/aligned.apk"
+          else
+            mapfile -t apks < <(find src-tauri/gen/android/app/build/outputs/apk -name '*debug.apk' -type f)
+            test "${#apks[@]}" -eq 1
+            asset="Waifu-Prompter-$version-android-arm64-debug.apk"
+            cp "${apks[0]}" "release-assets/$asset"
+          fi
+          "$tools/apksigner" verify --verbose "release-assets/$asset"
+          cd release-assets
+          sha256sum "$asset" > SHA256SUMS-android
+      - uses: actions/upload-artifact@v5
+        with:
+          name: waifu-android
+          path: release-assets/
+          if-no-files-found: error

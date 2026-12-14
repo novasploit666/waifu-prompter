@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "templates": [
+    {
+      "id": "waifu",
+      "title": "Ultimate Waifu Styler",
+      "description": "Complete adult anime woman designer",
+      "category": "Characters",
+      "author": "novasploit666",
+      "version": "1.0.0",
+      "kind": "official",
+      "path": "official/waifu.json",
+      "sha256": "96b2c6cfba0d5890a3c302961a640820a566c9ebdd0951c73ecffe5e1c04fed7"
+    },
+    {
+      "id": "haifu",
+      "title": "Haifu Styler",
+      "description": "Adult male anime character designer",
+      "category": "Characters",
+      "author": "novasploit666",
+      "version": "1.0.0",
+      "kind": "official",
+      "path": "official/haifu.json",
+      "sha256": "ff34bf7f9b3c406ead9f8ee58df50e3d0a944a4b98303a08cc3cc60d3546bdd8"
+    },
+    {
+      "id": "scenery",
+      "title": "Anime Scenery",
+      "description": "Landscapes and environments",
+      "category": "Environment",
+      "author": "novasploit666",
+      "version": "1.0.0",
+      "kind": "official",
+      "path": "official/scenery.json",
+      "sha256": "4fac3baa86fef9b54ff63bb12c7b1895b5bf6384f24278a968336b840ab63822"
+    },
+    {
+      "id": "fictional",
+      "title": "Fictional Character Designer",
+      "description": "Fantasy and fictional characters",
+      "category": "Characters",
+      "author": "novasploit666",
+      "version": "1.0.0",
+      "kind": "official",
+      "path": "official/fictional.json",
+      "sha256": "d4b412bcd143e0cf8abd39372bb91a222a9bc193b30c5824dea89accbb323507"
+    },
+    {
+      "id": "cinematic",
+      "title": "Cinematic Anime",
+      "description": "Composition, lighting and camera angles",
+      "category": "Composition",
+      "author": "novasploit666",
+      "version": "1.0.0",
+      "kind": "official",
+      "path": "official/cinematic.json",
+      "sha256": "3525dfa71411c66ed13fddbd66d50ea4d41cfb631cabbc0c29a27b6aee5ac326"
+    },
+    {
+      "id": "fashion",
+      "title": "Anime Fashion",
+      "description": "Outfits, accessories and aesthetics",
+      "category": "Wardrobe",
+      "author": "novasploit666",
+      "version": "1.0.0",
+      "kind": "official",
+      "path": "official/fashion.json",
+      "sha256": "3b36610d4b87b45b25632eee137b2716e7d35de79d123f514f984728aca5c9e3"
+    }
+  ]
+}

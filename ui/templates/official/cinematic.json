@@ -1,0 +1,348 @@
+{
+  "project": "Waifu Prompter",
+  "version": 1,
+  "prefix": "Create a cinematic anime illustration",
+  "separator": "; ",
+  "suffix": "tasteful anime illustration",
+  "negativePrompt": "blurry, low quality, distorted anatomy, extra fingers, watermark, text",
+  "dropdowns": [
+    {
+      "id": "subject",
+      "label": "Subject",
+      "category": "Composition",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Adult Traveler",
+          "value": "adult traveler"
+        },
+        {
+          "label": "Quiet City Street",
+          "value": "quiet city street"
+        },
+        {
+          "label": "Mountain Landscape",
+          "value": "mountain landscape"
+        },
+        {
+          "label": "Adult Musician",
+          "value": "adult musician"
+        },
+        {
+          "label": "Ancient Library",
+          "value": "ancient library"
+        }
+      ]
+    },
+    {
+      "id": "lens",
+      "label": "Lens feel",
+      "category": "Composition",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Wide Angle Perspective",
+          "value": "wide angle perspective"
+        },
+        {
+          "label": "Natural Perspective",
+          "value": "natural perspective"
+        },
+        {
+          "label": "Telephoto Compression",
+          "value": "telephoto compression"
+        },
+        {
+          "label": "Macro Detail",
+          "value": "macro detail"
+        }
+      ]
+    },
+    {
+      "id": "focus",
+      "label": "Focus",
+      "category": "Composition",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Shallow Depth Of Field",
+          "value": "shallow depth of field"
+        },
+        {
+          "label": "Deep Focus",
+          "value": "deep focus"
+        },
+        {
+          "label": "Soft Background Bokeh",
+          "value": "soft background bokeh"
+        },
+        {
+          "label": "Foreground Framing",
+          "value": "foreground framing"
+        }
+      ]
+    },
+    {
+      "id": "grade",
+      "label": "Color grade",
+      "category": "Rendering",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Warm Amber Grade",
+          "value": "warm amber grade"
+        },
+        {
+          "label": "Cool Blue Grade",
+          "value": "cool blue grade"
+        },
+        {
+          "label": "Muted Pastel Grade",
+          "value": "muted pastel grade"
+        },
+        {
+          "label": "High Contrast Monochrome",
+          "value": "high contrast monochrome"
+        }
+      ]
+    },
+    {
+      "id": "camera_angle",
+      "label": "Camera angle",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Eye level",
+          "value": "Eye level"
+        },
+        {
+          "label": "Three-quarter view",
+          "value": "Three-quarter view"
+        },
+        {
+          "label": "Slightly elevated angle",
+          "value": "Slightly elevated angle"
+        }
+      ]
+    },
+    {
+      "id": "framing",
+      "label": "Framing",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Close-up portrait",
+          "value": "Close-up portrait"
+        },
+        {
+          "label": "Waist-up portrait",
+          "value": "Waist-up portrait"
+        },
+        {
+          "label": "Full-body portrait",
+          "value": "Full-body portrait"
+        }
+      ]
+    },
+    {
+      "id": "perspective",
+      "label": "Perspective",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Natural perspective",
+          "value": "Natural perspective"
+        },
+        {
+          "label": "Cinematic portrait perspective",
+          "value": "Cinematic portrait perspective"
+        }
+      ]
+    },
+    {
+      "id": "art_style",
+      "label": "Art style",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Detailed anime illustration",
+          "value": "Detailed anime illustration"
+        },
+        {
+          "label": "Retro anime",
+          "value": "Retro anime"
+        },
+        {
+          "label": "Painterly anime",
+          "value": "Painterly anime"
+        },
+        {
+          "label": "Modern anime key visual",
+          "value": "Modern anime key visual"
+        }
+      ]
+    },
+    {
+      "id": "shading_style",
+      "label": "Shading style",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Soft cel shading",
+          "value": "Soft cel shading"
+        },
+        {
+          "label": "Painterly shading",
+          "value": "Painterly shading"
+        },
+        {
+          "label": "Clean cel shading",
+          "value": "Clean cel shading"
+        }
+      ]
+    },
+    {
+      "id": "detail_level",
+      "label": "Detail level",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Highly detailed",
+          "value": "Highly detailed"
+        },
+        {
+          "label": "Minimal clean linework",
+          "value": "Minimal clean linework"
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Cozy luxury apartment",
+          "value": "Cozy luxury apartment"
+        },
+        {
+          "label": "Moonlit palace",
+          "value": "Moonlit palace"
+        },
+        {
+          "label": "Private library",
+          "value": "Private library"
+        },
+        {
+          "label": "Cherry blossom garden",
+          "value": "Cherry blossom garden"
+        },
+        {
+          "label": "Rainy cafe",
+          "value": "Rainy cafe"
+        }
+      ]
+    },
+    {
+      "id": "time_of_day",
+      "label": "Time of day",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Golden hour",
+          "value": "Golden hour"
+        },
+        {
+          "label": "Night",
+          "value": "Night"
+        },
+        {
+          "label": "Morning",
+          "value": "Morning"
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "label": "Weather",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Clear sky",
+          "value": "Clear sky"
+        },
+        {
+          "label": "Gentle rain",
+          "value": "Gentle rain"
+        },
+        {
+          "label": "Snowfall",
+          "value": "Snowfall"
+        }
+      ]
+    },
+    {
+      "id": "lighting",
+      "label": "Lighting",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Soft cinematic lighting",
+          "value": "Soft cinematic lighting"
+        },
+        {
+          "label": "Warm ambient lighting",
+          "value": "Warm ambient lighting"
+        },
+        {
+          "label": "Moonlit rim lighting",
+          "value": "Moonlit rim lighting"
+        }
+      ]
+    },
+    {
+      "id": "mood",
+      "label": "Mood",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Cozy and serene",
+          "value": "Cozy and serene"
+        },
+        {
+          "label": "Sophisticated and mysterious",
+          "value": "Sophisticated and mysterious"
+        },
+        {
+          "label": "Dreamy and romantic",
+          "value": "Dreamy and romantic"
+        }
+      ]
+    },
+    {
+      "id": "color_palette",
+      "label": "Color palette",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Warm burgundy and cream",
+          "value": "Warm burgundy and cream"
+        },
+        {
+          "label": "Black and gold",
+          "value": "Black and gold"
+        },
+        {
+          "label": "Pastel lavender",
+          "value": "Pastel lavender"
+        },
+        {
+          "label": "Cool blue and silver",
+          "value": "Cool blue and silver"
+        }
+      ]
+    }
+  ],
+  "appId": "com.waifuprompter.dataset",
+  "schemaVersion": 1
+}

@@ -1,128 +1,119 @@
 <div align="center">
-  <img src="ui/icon.png" width="96" alt="Waifu Prompter">
+  <img src="ui/icon.png" width="96" alt="Waifu Prompter icon">
   <h1>Waifu Prompter</h1>
-  <p>v1.0.0 · Linux and web</p>
-  <p>A local, JSON-driven prompt editor for anime characters and scenes.</p>
-  <p><a href="https://waifu-prompter.onrender.com">Open web app</a> · <a href="https://github.com/novasploit666/waifu-prompter/releases">Downloads</a> · <a href="https://github.com/novasploit666/waifu-prompter/issues">Issues</a></p>
+  <p>An offline-first, JSON-driven prompt editor for anime characters and scenes.</p>
+  <p><a href="https://waifu-prompter.onrender.com">Web app</a> · <a href="https://github.com/novasploit666/waifu-prompter/releases">Downloads</a> · <a href="docs/USAGE.md">User guide</a></p>
 </div>
 
 ## Overview
 
-Waifu Prompter builds editable image prompts from configurable character attributes. Use it alongside your preferred image generator, either as a small Linux desktop window or in a browser. It generates text, not images, and requires no account or API key.
+Waifu Prompter turns configurable attributes into editable image-generation prompts. It runs locally, requires no account or API key, and works alongside your preferred image generator. It generates text, not images.
 
 ## Features
 
-- 35 starter dropdowns, searchable options and collapsible categories.
-- Positive and negative prompts, randomization, field locks and outfit conflict handling.
-- Custom JSON datasets with import, export, editing, backups and recovery.
-- Character presets and prompt history.
-- Light and dark themes, compact mode and adjustable desktop opacity.
-- Responsive desktop and web layouts with one, two or three columns.
-- Built-in usage guide and six reusable AI prompts for creating and editing datasets.
+- Searchable attributes, collapsible categories, positive and negative prompts.
+- Randomization, field locks, outfit conflict handling, presets and prompt history.
+- Editable JSON datasets with import, export, backups and recovery.
+- Six bundled templates, with a searchable community catalog hosted on GitHub.
+- Light and dark themes, compact mode, responsive layouts and built-in help.
 
-## Fedora Linux
+## Downloads
 
-### Option 1: AppImage
+Get published packages from [GitHub Releases](https://github.com/novasploit666/waifu-prompter/releases). The source version is 1.1.0; new packages are published after platform acceptance testing.
 
-Download the x86_64 AppImage from [GitHub Releases](https://github.com/novasploit666/waifu-prompter/releases). Release assets appear there once published.
+| Platform | Package | Target |
+| --- | --- | --- |
+| Linux | AppImage, RPM | x86_64 |
+| Windows | EXE, MSI | Windows 10/11 x86_64 |
+| Android | APK | ARM64, API 26+ target |
+| Web | [Open application](https://waifu-prompter.onrender.com) | Modern desktop and mobile browsers |
 
-```bash
-chmod +x Waifu-Prompter-1.0.0-x86_64.AppImage
-./Waifu-Prompter-1.0.0-x86_64.AppImage
+Windows, Android and RPM are new distribution targets; see the [QA checklist](docs/QA.md) for outstanding verification. Linux does not require a particular desktop environment. Native transparency and WebKitGTK compatibility depend on the system.
+
+### Linux
+
+Download the AppImage, then run the following in its directory (adjust the filename to match the download):
+
+```sh
+chmod +x Waifu-Prompter-1.1.0-linux-x86_64.AppImage
+./Waifu-Prompter-1.1.0-linux-x86_64.AppImage
 ```
 
-If FUSE is unavailable, try `--appimage-extract-and-run`. If the release includes `SHA256SUMS`, verify the download with `sha256sum -c SHA256SUMS` in the download directory.
+If FUSE is unavailable, try `--appimage-extract-and-run`. For an RPM package on Fedora or a compatible distribution:
 
-### Option 2: Run from source
-
-Install the development dependencies:
-
-```bash
-sudo dnf install gcc gcc-c++ make pkgconf-pkg-config webkit2gtk4.1-devel openssl-devel curl wget file libappindicator-gtk3-devel librsvg2-devel nodejs npm git
+```sh
+sudo dnf install ./Waifu-Prompter-1.1.0-linux-x86_64.rpm
 ```
 
-Install stable Rust using [rustup](https://rustup.rs/) and use Node.js 22. See the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for distribution-specific dependencies.
+### Windows and Android
 
-```bash
-source "$HOME/.cargo/env"
+Run the EXE or MSI installer on Windows. The installer configuration includes an offline WebView2 installer. Windows packages are not Authenticode-signed and may trigger SmartScreen warnings.
+
+On Android, open the signed APK and allow installation from the selected source if prompted. Keep the same signing identity for upgrades. Export important data before uninstalling.
+
+For integrity verification, compare the downloaded file's SHA-256 digest with the corresponding entry in the release's `SHA256SUMS` file.
+
+## Usage
+
+Select a dataset, choose attributes, generate a prompt and copy it into your image generator. Use **Data** to manage datasets, **Characters** for presets and history, **Templates** for ready-made datasets, and **?** for help.
+
+Official templates are bundled for offline use. Refresh the catalog to discover community contributions; imported templates remain local and can be edited independently. See [template contributions](templates/README.md) and [AI dataset prompts](PROMPT.md).
+
+Native datasets and backups live in the application's configuration directory. On the web, datasets and backups use IndexedDB. Presets and history use IndexedDB; selections and preferences use localStorage. There is no automatic cross-device synchronization. Export important data before clearing browser storage or uninstalling an application.
+
+## Development
+
+The project uses Tauri 2, Rust, vanilla HTML/CSS/JavaScript and Node.js 22. Install the [Tauri prerequisites](https://v2.tauri.app/start/prerequisites/) for your platform and stable Rust (1.89 or newer).
+
+```sh
 git clone https://github.com/novasploit666/waifu-prompter.git
 cd waifu-prompter
 npm ci
+npm run sync:data
+npm test
+cargo check --locked --manifest-path src-tauri/Cargo.toml
 npm run dev
 ```
 
-Build an AppImage locally:
+On Fedora, install the native build dependencies:
 
-```bash
-npm run build -- --bundles appimage
+```sh
+sudo dnf install gcc gcc-c++ make pkgconf-pkg-config webkit2gtk4.1-devel openssl-devel curl wget file libappindicator-gtk3-devel librsvg2-devel nodejs npm git rpm-build
 ```
 
-Output: `src-tauri/target/release/bundle/appimage/`.
+Build Linux packages with `npm run build -- --bundles appimage,rpm`. For Windows and Android setup, see [cross-platform development](docs/CROSS-PLATFORM.md).
 
-### Compatibility
+To run the web frontend locally:
 
-Fedora x86_64 with KDE Wayland is the primary desktop target. Other Linux distributions and X11 are not independently certified. Windows and macOS native builds are not provided. The web version is intended for desktop and mobile browsers.
-
-## Web version
-
-Open [waifu-prompter.onrender.com](https://waifu-prompter.onrender.com). The website can be installed as a PWA in supported browsers and used offline after its assets have been cached successfully.
-
-To serve it locally:
-
-```bash
+```sh
 npm run sync:data
 python3 -m http.server 8080 --directory ui
 ```
 
-Open [localhost:8080](http://localhost:8080).
+Open [localhost:8080](http://localhost:8080). The deployed HTTPS site supports PWA installation and offline use after successful caching.
 
-## Usage and storage
-
-Select attributes, generate a prompt and copy it into an image generator. Use **Data** to import, edit and save JSON datasets, **Characters** for presets and history, and **?** for the manual and prompt library.
-
-Desktop datasets normally live in `~/.config/com.waifuprompter.app/`. Web datasets and backups use IndexedDB; presets and history also use IndexedDB, while selections and appearance preferences use localStorage. Browser storage is specific to the site and browser profile. There is no automatic device synchronization. Export important datasets and presets before clearing site data.
-
-See [Usage](docs/USAGE.md) and [AI dataset prompts](PROMPT.md).
-
-## Development
-
-Tauri 2, Rust, vanilla HTML/CSS/JavaScript, Node.js and IndexedDB.
-
-```bash
-npm test
-npm run sync:data
-cargo check --locked --manifest-path src-tauri/Cargo.toml
-```
+### Project structure
 
 ```text
-waifu-prompter/
-├── .github/       # CI, build and release workflows
-├── docs/          # Usage, architecture and release guide
-├── scripts/       # Dataset and help synchronization
-├── src-tauri/     # Native backend and application icons
-├── tests/         # Engine and help tests
-├── ui/            # Shared desktop and web frontend
-│   ├── css/
-│   ├── icons/
-│   ├── js/        # Engine, UI, help and storage adapters
-│   ├── data.json
-│   ├── index.html
-│   ├── manifest.webmanifest
-│   └── sw.js
-├── data.json      # Starter dataset source
-├── PROMPT.md
-├── package.json
-└── LICENSE
+.github/workflows/  CI, platform builds and release automation
+docs/               User and developer documentation
+scripts/            Asset synchronization and validation
+src-tauri/          Shared native backend and platform integration
+templates/          Canonical official and community datasets
+tests/              Automated regression tests
+ui/                 Shared frontend and generated assets
+data.json           Canonical starter dataset
+PROMPT.md           AI dataset creation and editing prompts
 ```
 
-Edit the root `data.json` or help source documents and run `npm run sync:data` to regenerate frontend assets.
+Edit canonical sources rather than generated frontend copies. Run `npm run sync:data` and `npm run validate:templates` before committing.
 
-[Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Release guide](docs/RELEASING.md)
+## Documentation and contributions
 
-## Reporting issues
+[Architecture](docs/ARCHITECTURE.md) · [Contributing](CONTRIBUTING.md) · [Release procedure](docs/RELEASING.md) · [Changelog](CHANGELOG.md)
 
-Open a [GitHub issue](https://github.com/novasploit666/waifu-prompter/issues/new/choose) with reproduction steps, expected and actual behaviour, OS or browser version, and relevant logs. Remove private datasets and credentials from attachments.
+Report bugs through [GitHub Issues](https://github.com/novasploit666/waifu-prompter/issues/new/choose). Include your OS, application version, reproduction steps and relevant logs. Remove private datasets and credentials before attaching files.
 
-## Author and license
+## License
 
-Created and maintained by [novasploit666](https://github.com/novasploit666). Licensed under the [MIT License](LICENSE).
+Created and maintained by [novasploit666](https://github.com/novasploit666). Released under the [MIT License](LICENSE).

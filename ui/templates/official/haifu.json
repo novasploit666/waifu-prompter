@@ -1,0 +1,709 @@
+{
+  "project": "Waifu Prompter",
+  "version": 1,
+  "prefix": "Create an anime illustration of an adult man",
+  "separator": "; ",
+  "suffix": "fully clothed, tasteful artistic composition",
+  "negativePrompt": "blurry, low quality, distorted anatomy, extra fingers, watermark, text",
+  "dropdowns": [
+    {
+      "id": "age",
+      "label": "Age",
+      "category": "Identity",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Adult Man Aged 20–30",
+          "value": "adult man aged 20–30"
+        },
+        {
+          "label": "Adult Man Aged 31–45",
+          "value": "adult man aged 31–45"
+        },
+        {
+          "label": "Mature Adult Man Aged 46–60",
+          "value": "mature adult man aged 46–60"
+        }
+      ]
+    },
+    {
+      "id": "archetype",
+      "label": "Archetype",
+      "category": "Identity",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Scholar",
+          "value": "scholar"
+        },
+        {
+          "label": "Knight",
+          "value": "knight"
+        },
+        {
+          "label": "Businessman",
+          "value": "businessman"
+        },
+        {
+          "label": "Traveler",
+          "value": "traveler"
+        },
+        {
+          "label": "Artist",
+          "value": "artist"
+        }
+      ]
+    },
+    {
+      "id": "body_type",
+      "label": "Build",
+      "category": "Appearance",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Lean Build",
+          "value": "lean build"
+        },
+        {
+          "label": "Athletic Build",
+          "value": "athletic build"
+        },
+        {
+          "label": "Broad Shoulders",
+          "value": "broad shoulders"
+        },
+        {
+          "label": "Stocky Build",
+          "value": "stocky build"
+        }
+      ]
+    },
+    {
+      "id": "facial_hair",
+      "label": "Facial hair",
+      "category": "Appearance",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Clean Shaven",
+          "value": "clean shaven"
+        },
+        {
+          "label": "Short Beard",
+          "value": "short beard"
+        },
+        {
+          "label": "Neat Moustache",
+          "value": "neat moustache"
+        },
+        {
+          "label": "Light Stubble",
+          "value": "light stubble"
+        }
+      ]
+    },
+    {
+      "id": "height",
+      "label": "Height",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Petite adult stature",
+          "value": "Petite adult stature"
+        },
+        {
+          "label": "Average height",
+          "value": "Average height"
+        },
+        {
+          "label": "Tall stature",
+          "value": "Tall stature"
+        }
+      ]
+    },
+    {
+      "id": "skin_tone",
+      "label": "Skin tone",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Fair skin",
+          "value": "Fair skin"
+        },
+        {
+          "label": "Warm olive skin",
+          "value": "Warm olive skin"
+        },
+        {
+          "label": "Deep brown skin",
+          "value": "Deep brown skin"
+        },
+        {
+          "label": "Tan skin",
+          "value": "Tan skin"
+        }
+      ]
+    },
+    {
+      "id": "face_shape",
+      "label": "Face shape",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Oval face",
+          "value": "Oval face"
+        },
+        {
+          "label": "Heart-shaped face",
+          "value": "Heart-shaped face"
+        },
+        {
+          "label": "Round face",
+          "value": "Round face"
+        },
+        {
+          "label": "Angular face",
+          "value": "Angular face"
+        }
+      ]
+    },
+    {
+      "id": "expression",
+      "label": "Expression",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Gentle smile",
+          "value": "Gentle smile"
+        },
+        {
+          "label": "Confident smile",
+          "value": "Confident smile"
+        },
+        {
+          "label": "Serene expression",
+          "value": "Serene expression"
+        },
+        {
+          "label": "Playful smile",
+          "value": "Playful smile"
+        }
+      ]
+    },
+    {
+      "id": "eye_shape",
+      "label": "Eye shape",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Almond-shaped eyes",
+          "value": "Almond-shaped eyes"
+        },
+        {
+          "label": "Half-lidded eyes",
+          "value": "Half-lidded eyes"
+        },
+        {
+          "label": "Round eyes",
+          "value": "Round eyes"
+        }
+      ]
+    },
+    {
+      "id": "eye_color",
+      "label": "Eye color",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Warm brown eyes",
+          "value": "Warm brown eyes"
+        },
+        {
+          "label": "Emerald green eyes",
+          "value": "Emerald green eyes"
+        },
+        {
+          "label": "Violet eyes",
+          "value": "Violet eyes"
+        },
+        {
+          "label": "Ice blue eyes",
+          "value": "Ice blue eyes"
+        },
+        {
+          "label": "Amber eyes",
+          "value": "Amber eyes"
+        }
+      ]
+    },
+    {
+      "id": "hair_color",
+      "label": "Hair color",
+      "template": "{value} hair",
+      "options": [
+        {
+          "label": "Dark brunette",
+          "value": "Dark brunette"
+        },
+        {
+          "label": "Silver white",
+          "value": "Silver white"
+        },
+        {
+          "label": "Golden blonde",
+          "value": "Golden blonde"
+        },
+        {
+          "label": "Midnight black",
+          "value": "Midnight black"
+        },
+        {
+          "label": "Crimson red",
+          "value": "Crimson red"
+        },
+        {
+          "label": "Lavender",
+          "value": "Lavender"
+        }
+      ]
+    },
+    {
+      "id": "hairstyle",
+      "label": "Hairstyle",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Loose wavy updo",
+          "value": "Loose wavy updo"
+        },
+        {
+          "label": "Braided bun",
+          "value": "Braided bun"
+        },
+        {
+          "label": "Straight hair",
+          "value": "Straight hair"
+        },
+        {
+          "label": "Soft curls",
+          "value": "Soft curls"
+        },
+        {
+          "label": "Ponytail",
+          "value": "Ponytail"
+        }
+      ]
+    },
+    {
+      "id": "hair_length",
+      "label": "Hair length",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Short hair",
+          "value": "Short hair"
+        },
+        {
+          "label": "Shoulder-length hair",
+          "value": "Shoulder-length hair"
+        },
+        {
+          "label": "Long hair",
+          "value": "Long hair"
+        }
+      ]
+    },
+    {
+      "id": "personality",
+      "label": "Personality",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Warm and affectionate",
+          "value": "Warm and affectionate"
+        },
+        {
+          "label": "Elegant and mysterious",
+          "value": "Elegant and mysterious"
+        },
+        {
+          "label": "Calm and intellectual",
+          "value": "Calm and intellectual"
+        },
+        {
+          "label": "Regal and confident",
+          "value": "Regal and confident"
+        }
+      ]
+    },
+    {
+      "id": "full_outfit",
+      "label": "Outfit",
+      "category": "Wardrobe",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Tailored Suit",
+          "value": "tailored suit"
+        },
+        {
+          "label": "Casual Jacket And Trousers",
+          "value": "casual jacket and trousers"
+        },
+        {
+          "label": "Fantasy Armor",
+          "value": "fantasy armor"
+        },
+        {
+          "label": "Long Coat",
+          "value": "long coat"
+        },
+        {
+          "label": "Traditional Robes",
+          "value": "traditional robes"
+        }
+      ]
+    },
+    {
+      "id": "footwear",
+      "label": "Footwear",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Elegant heels",
+          "value": "Elegant heels"
+        },
+        {
+          "label": "Ankle boots",
+          "value": "Ankle boots"
+        },
+        {
+          "label": "Flat shoes",
+          "value": "Flat shoes"
+        }
+      ]
+    },
+    {
+      "id": "accessories",
+      "label": "Accessories",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Gold earrings and pendant",
+          "value": "Gold earrings and pendant"
+        },
+        {
+          "label": "Pearl necklace",
+          "value": "Pearl necklace"
+        },
+        {
+          "label": "Floral hairpin",
+          "value": "Floral hairpin"
+        },
+        {
+          "label": "Glasses",
+          "value": "Glasses"
+        }
+      ]
+    },
+    {
+      "id": "body_pose",
+      "label": "Body pose",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Chin resting on hand",
+          "value": "Chin resting on hand"
+        },
+        {
+          "label": "Back-facing pose looking over shoulder",
+          "value": "Back-facing pose looking over shoulder"
+        },
+        {
+          "label": "Elegant standing pose",
+          "value": "Elegant standing pose"
+        },
+        {
+          "label": "Seated on sofa",
+          "value": "Seated on sofa"
+        }
+      ]
+    },
+    {
+      "id": "hand_pose",
+      "label": "Hand pose",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Hand resting on desk",
+          "value": "Hand resting on desk"
+        },
+        {
+          "label": "Holding a teacup",
+          "value": "Holding a teacup"
+        },
+        {
+          "label": "Hands loosely clasped",
+          "value": "Hands loosely clasped"
+        }
+      ]
+    },
+    {
+      "id": "gaze_direction",
+      "label": "Gaze direction",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Looking toward viewer",
+          "value": "Looking toward viewer"
+        },
+        {
+          "label": "Looking into distance",
+          "value": "Looking into distance"
+        },
+        {
+          "label": "Looking sideways",
+          "value": "Looking sideways"
+        }
+      ]
+    },
+    {
+      "id": "camera_angle",
+      "label": "Camera angle",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Eye level",
+          "value": "Eye level"
+        },
+        {
+          "label": "Three-quarter view",
+          "value": "Three-quarter view"
+        },
+        {
+          "label": "Slightly elevated angle",
+          "value": "Slightly elevated angle"
+        }
+      ]
+    },
+    {
+      "id": "framing",
+      "label": "Framing",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Close-up portrait",
+          "value": "Close-up portrait"
+        },
+        {
+          "label": "Waist-up portrait",
+          "value": "Waist-up portrait"
+        },
+        {
+          "label": "Full-body portrait",
+          "value": "Full-body portrait"
+        }
+      ]
+    },
+    {
+      "id": "perspective",
+      "label": "Perspective",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Natural perspective",
+          "value": "Natural perspective"
+        },
+        {
+          "label": "Cinematic portrait perspective",
+          "value": "Cinematic portrait perspective"
+        }
+      ]
+    },
+    {
+      "id": "art_style",
+      "label": "Art style",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Detailed anime illustration",
+          "value": "Detailed anime illustration"
+        },
+        {
+          "label": "Retro anime",
+          "value": "Retro anime"
+        },
+        {
+          "label": "Painterly anime",
+          "value": "Painterly anime"
+        },
+        {
+          "label": "Modern anime key visual",
+          "value": "Modern anime key visual"
+        }
+      ]
+    },
+    {
+      "id": "shading_style",
+      "label": "Shading style",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Soft cel shading",
+          "value": "Soft cel shading"
+        },
+        {
+          "label": "Painterly shading",
+          "value": "Painterly shading"
+        },
+        {
+          "label": "Clean cel shading",
+          "value": "Clean cel shading"
+        }
+      ]
+    },
+    {
+      "id": "detail_level",
+      "label": "Detail level",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Highly detailed",
+          "value": "Highly detailed"
+        },
+        {
+          "label": "Minimal clean linework",
+          "value": "Minimal clean linework"
+        }
+      ]
+    },
+    {
+      "id": "background",
+      "label": "Background",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Cozy luxury apartment",
+          "value": "Cozy luxury apartment"
+        },
+        {
+          "label": "Moonlit palace",
+          "value": "Moonlit palace"
+        },
+        {
+          "label": "Private library",
+          "value": "Private library"
+        },
+        {
+          "label": "Cherry blossom garden",
+          "value": "Cherry blossom garden"
+        },
+        {
+          "label": "Rainy cafe",
+          "value": "Rainy cafe"
+        }
+      ]
+    },
+    {
+      "id": "time_of_day",
+      "label": "Time of day",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Golden hour",
+          "value": "Golden hour"
+        },
+        {
+          "label": "Night",
+          "value": "Night"
+        },
+        {
+          "label": "Morning",
+          "value": "Morning"
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "label": "Weather",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Clear sky",
+          "value": "Clear sky"
+        },
+        {
+          "label": "Gentle rain",
+          "value": "Gentle rain"
+        },
+        {
+          "label": "Snowfall",
+          "value": "Snowfall"
+        }
+      ]
+    },
+    {
+      "id": "lighting",
+      "label": "Lighting",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Soft cinematic lighting",
+          "value": "Soft cinematic lighting"
+        },
+        {
+          "label": "Warm ambient lighting",
+          "value": "Warm ambient lighting"
+        },
+        {
+          "label": "Moonlit rim lighting",
+          "value": "Moonlit rim lighting"
+        }
+      ]
+    },
+    {
+      "id": "mood",
+      "label": "Mood",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Cozy and serene",
+          "value": "Cozy and serene"
+        },
+        {
+          "label": "Sophisticated and mysterious",
+          "value": "Sophisticated and mysterious"
+        },
+        {
+          "label": "Dreamy and romantic",
+          "value": "Dreamy and romantic"
+        }
+      ]
+    },
+    {
+      "id": "color_palette",
+      "label": "Color palette",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Warm burgundy and cream",
+          "value": "Warm burgundy and cream"
+        },
+        {
+          "label": "Black and gold",
+          "value": "Black and gold"
+        },
+        {
+          "label": "Pastel lavender",
+          "value": "Pastel lavender"
+        },
+        {
+          "label": "Cool blue and silver",
+          "value": "Cool blue and silver"
+        }
+      ]
+    }
+  ],
+  "appId": "com.waifuprompter.dataset",
+  "schemaVersion": 1
+}

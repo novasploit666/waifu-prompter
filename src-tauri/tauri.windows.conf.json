@@ -1,0 +1,4 @@
+{
+  "app": {"windows": [{"label":"main","title":"Waifu Prompter","width":440,"height":780,"minWidth":300,"minHeight":420,"resizable":true,"transparent":false}]},
+  "bundle": {"targets":["nsis","msi"],"icon":["icons/icon.ico"],"windows":{"webviewInstallMode":{"type":"offlineInstaller","silent":true}}}
+}

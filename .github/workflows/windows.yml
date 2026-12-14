@@ -1,0 +1,37 @@
+name: Build Windows
+on:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@stable
+      - run: npm ci
+      - run: npm run sync:data
+      - run: npm test
+      - run: cargo check --locked --manifest-path src-tauri/Cargo.toml
+      - run: npm run build -- --bundles nsis,msi
+      - name: Collect installers and checksums
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Get-Content package.json | ConvertFrom-Json).version
+          $exe = @(Get-ChildItem src-tauri/target/release/bundle/nsis -Filter *.exe)
+          $msi = @(Get-ChildItem src-tauri/target/release/bundle/msi -Filter *.msi)
+          if ($exe.Count -ne 1 -or $msi.Count -ne 1) { throw 'Expected exactly one installer of each type' }
+          New-Item -ItemType Directory release-assets | Out-Null
+          Copy-Item $exe[0].FullName "release-assets/Waifu-Prompter-$version-windows-x86_64.exe"
+          Copy-Item $msi[0].FullName "release-assets/Waifu-Prompter-$version-windows-x86_64.msi"
+          Get-ChildItem release-assets -File | ForEach-Object { "$((Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower())  $($_.Name)" } | Set-Content release-assets/SHA256SUMS-windows -Encoding ascii
+      - uses: actions/upload-artifact@v5
+        with:
+          name: waifu-windows
+          path: release-assets/
+          if-no-files-found: error

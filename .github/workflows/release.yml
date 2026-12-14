@@ -1,46 +1,107 @@
-name: Prepare draft release
+name: Publish Release
 on:
   workflow_dispatch:
     inputs:
-      tag:
-        description: Existing tested version tag (v1.0.0)
-        required: true
-        type: string
-      run_id:
-        description: Successful Build AppImage workflow run ID
-        required: true
-        type: string
+      publish:
+        description: Publish publicly after all builds (enable only after runtime QA)
+        type: boolean
+        default: false
 permissions:
-  contents: write
-  actions: read
+  contents: read
 concurrency:
-  group: draft-release
+  group: unified-release
   cancel-in-progress: false
 jobs:
-  draft:
+  checks:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          ref: ${{ inputs.tag }}
-      - name: Verify tag and build provenance
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
-          RUN_ID: ${{ inputs.run_id }}
+          node-version: '22'
+      - run: npm ci
+      - run: npm run sync:data && git diff --exit-code -- ui/data.json ui/js/help-content.mjs ui/templates
+      - run: npm run validate:templates
+      - run: npm test
+      - run: node scripts/check-release.mjs
+  linux:
+    needs: checks
+    uses: ./.github/workflows/appimage.yml
+  windows:
+    needs: checks
+    uses: ./.github/workflows/windows.yml
+  android:
+    needs: checks
+    uses: ./.github/workflows/android.yml
+    with:
+      signed_release: true
+    secrets:
+      ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+      ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+      ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+  verify:
+    needs: [linux, windows, android]
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          pattern: waifu-*
+          path: incoming
+      - name: Verify and assemble release assets
         run: |
           set -euo pipefail
-          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
-          test "$TAG" = "v$(node -p 'require("./package.json").version')"
-          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .ref)" = "refs/tags/$TAG"
-          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > run.json
-          jq -e --arg sha "$(git rev-parse HEAD)" '.conclusion == "success" and .head_sha == $sha and .path == ".github/workflows/appimage.yml"' run.json
-          gh run download "$RUN_ID" --name waifu-appimage --dir release-assets
+          version=$(jq -er .version package.json)
+          mkdir release-assets
+          (cd incoming/waifu-appimage && sha256sum -c SHA256SUMS)
+          (cd incoming/waifu-windows && tr -d '\r' < SHA256SUMS-windows | sha256sum -c -)
+          (cd incoming/waifu-android && sha256sum -c SHA256SUMS-android)
+          for ext in AppImage rpm; do
+            cp "incoming/waifu-appimage/Waifu-Prompter-$version-linux-x86_64.$ext" release-assets/
+          done
+          for ext in exe msi; do
+            cp "incoming/waifu-windows/Waifu-Prompter-$version-windows-x86_64.$ext" release-assets/
+          done
+          cp "incoming/waifu-android/Waifu-Prompter-$version-android-arm64.apk" "release-assets/Waifu-Prompter-$version-android.apk"
           cd release-assets
+          for f in *; do test -s "$f"; done
+          sha256sum * > SHA256SUMS
           sha256sum -c SHA256SUMS
-      - name: Create draft only
+      - uses: actions/upload-artifact@v5
+        with:
+          name: verified-release
+          path: release-assets/
+          if-no-files-found: error
+  publish:
+    needs: verify
+    if: ${{ inputs.publish && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/download-artifact@v5
+        with:
+          name: verified-release
+          path: release-assets
+      - name: Publish all verified assets
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ inputs.tag }}
-        run: gh release create "$TAG" release-assets/*.AppImage release-assets/SHA256SUMS --verify-tag --draft --title "Waifu Prompter $TAG" --notes-file CHANGELOG.md
+        run: |
+          set -euo pipefail
+          tag="v$(jq -er .version package.json)"
+          (cd release-assets && sha256sum -c SHA256SUMS)
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo 'Release already exists; refusing to overwrite.'; exit 1
+          fi
+          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
+            git fetch origin "refs/tags/$tag:refs/tags/$tag"
+            test "$(git rev-parse "$tag^{commit}")" = "$GITHUB_SHA"
+          else
+            status=$?
+            test "$status" -eq 2
+            git tag "$tag" "$GITHUB_SHA"
+            git push origin "refs/tags/$tag"
+          fi
+          gh release create "$tag" release-assets/* --verify-tag --title "Waifu Prompter $tag" --generate-notes

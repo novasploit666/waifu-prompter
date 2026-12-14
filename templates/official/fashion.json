@@ -1,0 +1,322 @@
+{
+  "project": "Waifu Prompter",
+  "version": 1,
+  "prefix": "Create an anime fashion illustration of an adult model",
+  "separator": "; ",
+  "suffix": "fully clothed, tasteful fashion composition",
+  "negativePrompt": "blurry, low quality, distorted anatomy, extra fingers, watermark, text",
+  "dropdowns": [
+    {
+      "id": "aesthetic",
+      "label": "Aesthetic",
+      "category": "Wardrobe",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Classic Elegance",
+          "value": "classic elegance"
+        },
+        {
+          "label": "Streetwear",
+          "value": "streetwear"
+        },
+        {
+          "label": "Academia",
+          "value": "academia"
+        },
+        {
+          "label": "Retro Fashion",
+          "value": "retro fashion"
+        },
+        {
+          "label": "Minimalist Fashion",
+          "value": "minimalist fashion"
+        },
+        {
+          "label": "Fantasy Couture",
+          "value": "fantasy couture"
+        }
+      ]
+    },
+    {
+      "id": "fabric",
+      "label": "Fabric",
+      "category": "Wardrobe",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Linen",
+          "value": "linen"
+        },
+        {
+          "label": "Silk",
+          "value": "silk"
+        },
+        {
+          "label": "Wool",
+          "value": "wool"
+        },
+        {
+          "label": "Denim",
+          "value": "denim"
+        },
+        {
+          "label": "Velvet",
+          "value": "velvet"
+        }
+      ]
+    },
+    {
+      "id": "upper_outfit",
+      "label": "Upper outfit",
+      "category": "Wardrobe",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Tailored Blazer",
+          "value": "tailored blazer"
+        },
+        {
+          "label": "Knit Sweater",
+          "value": "knit sweater"
+        },
+        {
+          "label": "Button Down Shirt",
+          "value": "button down shirt"
+        },
+        {
+          "label": "Structured Jacket",
+          "value": "structured jacket"
+        }
+      ]
+    },
+    {
+      "id": "lower_outfit",
+      "label": "Lower outfit",
+      "category": "Wardrobe",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Wide Leg Trousers",
+          "value": "wide leg trousers"
+        },
+        {
+          "label": "Pleated Skirt",
+          "value": "pleated skirt"
+        },
+        {
+          "label": "Straight Jeans",
+          "value": "straight jeans"
+        },
+        {
+          "label": "Tailored Trousers",
+          "value": "tailored trousers"
+        }
+      ]
+    },
+    {
+      "id": "full_outfit",
+      "label": "Full outfit",
+      "category": "Wardrobe",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Formal Suit",
+          "value": "formal suit"
+        },
+        {
+          "label": "Evening Gown",
+          "value": "evening gown"
+        },
+        {
+          "label": "Long Coat Ensemble",
+          "value": "long coat ensemble"
+        },
+        {
+          "label": "Traditional Robe",
+          "value": "traditional robe"
+        }
+      ]
+    },
+    {
+      "id": "footwear",
+      "label": "Footwear",
+      "category": "Wardrobe",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Loafers",
+          "value": "loafers"
+        },
+        {
+          "label": "Ankle Boots",
+          "value": "ankle boots"
+        },
+        {
+          "label": "Sneakers",
+          "value": "sneakers"
+        },
+        {
+          "label": "Flat Shoes",
+          "value": "flat shoes"
+        }
+      ]
+    },
+    {
+      "id": "accessories",
+      "label": "Accessories",
+      "category": "Wardrobe",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Silk Scarf",
+          "value": "silk scarf"
+        },
+        {
+          "label": "Leather Satchel",
+          "value": "leather satchel"
+        },
+        {
+          "label": "Gold Jewelry",
+          "value": "gold jewelry"
+        },
+        {
+          "label": "Glasses",
+          "value": "glasses"
+        },
+        {
+          "label": "Wide Brim Hat",
+          "value": "wide brim hat"
+        }
+      ]
+    },
+    {
+      "id": "body_pose",
+      "label": "Body pose",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Chin resting on hand",
+          "value": "Chin resting on hand"
+        },
+        {
+          "label": "Back-facing pose looking over shoulder",
+          "value": "Back-facing pose looking over shoulder"
+        },
+        {
+          "label": "Elegant standing pose",
+          "value": "Elegant standing pose"
+        },
+        {
+          "label": "Seated on sofa",
+          "value": "Seated on sofa"
+        }
+      ]
+    },
+    {
+      "id": "camera_angle",
+      "label": "Camera angle",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Eye level",
+          "value": "Eye level"
+        },
+        {
+          "label": "Three-quarter view",
+          "value": "Three-quarter view"
+        },
+        {
+          "label": "Slightly elevated angle",
+          "value": "Slightly elevated angle"
+        }
+      ]
+    },
+    {
+      "id": "framing",
+      "label": "Framing",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Close-up portrait",
+          "value": "Close-up portrait"
+        },
+        {
+          "label": "Waist-up portrait",
+          "value": "Waist-up portrait"
+        },
+        {
+          "label": "Full-body portrait",
+          "value": "Full-body portrait"
+        }
+      ]
+    },
+    {
+      "id": "art_style",
+      "label": "Art style",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Detailed anime illustration",
+          "value": "Detailed anime illustration"
+        },
+        {
+          "label": "Retro anime",
+          "value": "Retro anime"
+        },
+        {
+          "label": "Painterly anime",
+          "value": "Painterly anime"
+        },
+        {
+          "label": "Modern anime key visual",
+          "value": "Modern anime key visual"
+        }
+      ]
+    },
+    {
+      "id": "lighting",
+      "label": "Lighting",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Soft cinematic lighting",
+          "value": "Soft cinematic lighting"
+        },
+        {
+          "label": "Warm ambient lighting",
+          "value": "Warm ambient lighting"
+        },
+        {
+          "label": "Moonlit rim lighting",
+          "value": "Moonlit rim lighting"
+        }
+      ]
+    },
+    {
+      "id": "color_palette",
+      "label": "Color palette",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Warm burgundy and cream",
+          "value": "Warm burgundy and cream"
+        },
+        {
+          "label": "Black and gold",
+          "value": "Black and gold"
+        },
+        {
+          "label": "Pastel lavender",
+          "value": "Pastel lavender"
+        },
+        {
+          "label": "Cool blue and silver",
+          "value": "Cool blue and silver"
+        }
+      ]
+    }
+  ],
+  "appId": "com.waifuprompter.dataset",
+  "schemaVersion": 1
+}

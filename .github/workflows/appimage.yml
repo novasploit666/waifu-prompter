@@ -1,6 +1,7 @@
 name: Build AppImage
 on:
   workflow_dispatch:
+  workflow_call:
 permissions:
   contents: read
 concurrency:
@@ -15,11 +16,11 @@ jobs:
         with:
           node-version: '22'
       - uses: dtolnay/rust-toolchain@stable
-      - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libfuse2 patchelf
+      - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libfuse2 patchelf rpm
       - run: npm ci
       - run: npm test
       - run: cargo check --locked --manifest-path src-tauri/Cargo.toml
-      - run: npm run build -- --bundles appimage
+      - run: npm run build -- --bundles appimage,rpm
       - name: Package verified artifact names
         shell: bash
         run: |
@@ -27,51 +28,17 @@ jobs:
           shopt -s nullglob
           files=(src-tauri/target/release/bundle/appimage/*.AppImage)
           test "${#files[@]}" -eq 1
+          rpms=(src-tauri/target/release/bundle/rpm/*.rpm)
+          test "${#rpms[@]}" -eq 1
           version=$(node -p 'require("./package.json").version')
           mkdir release-assets
-          cp "${files[0]}" "release-assets/Waifu-Prompter-${version}-x86_64.AppImage"
+          cp "${files[0]}" "release-assets/Waifu-Prompter-${version}-linux-x86_64.AppImage"
+          cp "${rpms[0]}" "release-assets/Waifu-Prompter-${version}-linux-x86_64.rpm"
+          rpm -qp "release-assets/Waifu-Prompter-${version}-linux-x86_64.rpm"
           cd release-assets
-          sha256sum *.AppImage > SHA256SUMS
+          sha256sum *.AppImage *.rpm > SHA256SUMS
       - uses: actions/upload-artifact@v5
         with:
           name: waifu-appimage
           path: release-assets/
           if-no-files-found: error
-  publish:
-    needs: build
-    runs-on: ubuntu-24.04
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/download-artifact@v5
-        with:
-          name: waifu-appimage
-          path: release-assets
-      - name: Publish public release
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          set -euo pipefail
-          version=$(jq -er .version package.json)
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          test "$version" = "$(jq -er .version src-tauri/tauri.conf.json)"
-          tag="v$version"
-          asset="Waifu-Prompter-${version}-x86_64.AppImage"
-          (cd release-assets && sha256sum -c SHA256SUMS && test -s "$asset")
-          if gh release view "$tag" --json isDraft >/dev/null 2>&1; then
-            echo "Release $tag already exists. Refusing to overwrite it."
-            exit 1
-          fi
-          if git ls-remote --exit-code --tags origin "refs/tags/$tag" >/dev/null; then
-            git fetch origin "refs/tags/$tag:refs/tags/$tag"
-            test "$(git rev-parse "$tag^{commit}")" = "$GITHUB_SHA"
-          else
-            status=$?
-            test "$status" -eq 2
-            git tag "$tag" "$GITHUB_SHA"
-            git push origin "refs/tags/$tag"
-          fi
-          gh release create "$tag" "release-assets/$asset" release-assets/SHA256SUMS \
-            --verify-tag --title "Waifu Prompter $tag" --generate-notes

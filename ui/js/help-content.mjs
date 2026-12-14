@@ -8,7 +8,8 @@ export const helpSections=[
       "Randomize respects locks. Characters stores presets and prompt history locally.",
       "Data → Open JSON imports a compatible dataset. Save under a new filename before editing important datasets. Export JSON regularly to a separate location. Restore backup or reset defaults when needed.",
       "Desktop Glass adjusts opacity. Website glass styling is automatic. Theme and layout preferences stay on this device.",
-      "Browser data is tied to the browser profile and origin; clearing site data can erase it. Private browsing may not retain it. Export important datasets and presets."
+      "Browser data is tied to the browser profile and origin; clearing site data can erase it. Private browsing may not retain it. Export important datasets and presets.",
+      "Open Templates to browse official datasets offline. Refresh for community templates, preview and import a copy; imported templates stay in Data Manager. Use Submit your template for GitHub contribution instructions."
     ]
   },
   {

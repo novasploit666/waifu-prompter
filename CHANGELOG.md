@@ -1,12 +1,17 @@
 # Changelog
 
-## Unreleased — target v1.0.0
+## 1.1.0 — Unreleased
 
-- Desktop stabilization: transparency, dropdown navigation and Wayland fallback.
-- Dataset safety: atomic writes, backups and recovery controls.
-- Modular shared engine and platform adapters.
-- Responsive web/PWA and IndexedDB migration.
-- Character locks, presets and prompt history.
-- Documentation, CI and manually triggered AppImage draft release pipeline.
+- Shared native backend and Windows/Android integration.
+- Linux RPM packaging alongside AppImage.
+- Six bundled templates and a GitHub-backed community catalog.
+- Unified build, checksum verification and explicit release publication.
+- Platform acceptance testing remains required.
 
-No stable release is asserted. See ROADMAP.md for outstanding work.
+## 1.0.0
+
+- Initial Linux AppImage and web application.
+- Configurable JSON datasets, prompt generation, presets and history.
+- Responsive interface, themes, backup and recovery, and built-in help.
+
+[Release history](https://github.com/novasploit666/waifu-prompter/releases)

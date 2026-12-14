@@ -6,14 +6,14 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: '22'
       - uses: dtolnay/rust-toolchain@stable
       - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
       - run: npm ci
-      - run: npm run sync:data && git diff --exit-code -- ui/data.json ui/js/help-content.mjs
+      - run: npm run sync:data && git diff --exit-code -- ui/data.json ui/js/help-content.mjs ui/templates
       - run: npm test
       - run: find ui scripts tests -type f \( -name '*.mjs' -o -name '*.js' \) -exec node --check {} \;
       - run: cargo check --locked --manifest-path src-tauri/Cargo.toml

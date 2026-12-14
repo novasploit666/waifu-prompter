@@ -1,0 +1,333 @@
+{
+  "project": "Waifu Prompter",
+  "version": 1,
+  "prefix": "Create an anime environment illustration",
+  "separator": "; ",
+  "suffix": "tasteful anime illustration",
+  "negativePrompt": "blurry, low quality, distorted anatomy, extra fingers, watermark, text",
+  "dropdowns": [
+    {
+      "id": "biome",
+      "label": "Biome",
+      "category": "Environment",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Alpine Valley",
+          "value": "alpine valley"
+        },
+        {
+          "label": "Coastal Cliffs",
+          "value": "coastal cliffs"
+        },
+        {
+          "label": "Bamboo Forest",
+          "value": "bamboo forest"
+        },
+        {
+          "label": "Desert Oasis",
+          "value": "desert oasis"
+        },
+        {
+          "label": "Snowy Mountains",
+          "value": "snowy mountains"
+        },
+        {
+          "label": "Tropical Island",
+          "value": "tropical island"
+        }
+      ]
+    },
+    {
+      "id": "architecture",
+      "label": "Architecture",
+      "category": "Environment",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Ancient Shrine",
+          "value": "ancient shrine"
+        },
+        {
+          "label": "Modern City Skyline",
+          "value": "modern city skyline"
+        },
+        {
+          "label": "Medieval Village",
+          "value": "medieval village"
+        },
+        {
+          "label": "Floating Castle",
+          "value": "floating castle"
+        },
+        {
+          "label": "Quiet Countryside",
+          "value": "quiet countryside"
+        }
+      ]
+    },
+    {
+      "id": "foreground",
+      "label": "Foreground",
+      "category": "Composition",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Wildflowers",
+          "value": "wildflowers"
+        },
+        {
+          "label": "Stone Pathway",
+          "value": "stone pathway"
+        },
+        {
+          "label": "Reflective Pond",
+          "value": "reflective pond"
+        },
+        {
+          "label": "Fallen Leaves",
+          "value": "fallen leaves"
+        },
+        {
+          "label": "Misty River",
+          "value": "misty river"
+        }
+      ]
+    },
+    {
+      "id": "scale",
+      "label": "Scale",
+      "category": "Composition",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Intimate Garden",
+          "value": "intimate garden"
+        },
+        {
+          "label": "Vast Panoramic Landscape",
+          "value": "vast panoramic landscape"
+        },
+        {
+          "label": "Towering Mountains",
+          "value": "towering mountains"
+        },
+        {
+          "label": "Street Level Scene",
+          "value": "street level scene"
+        }
+      ]
+    },
+    {
+      "id": "camera_angle",
+      "label": "Camera angle",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Eye level",
+          "value": "Eye level"
+        },
+        {
+          "label": "Three-quarter view",
+          "value": "Three-quarter view"
+        },
+        {
+          "label": "Slightly elevated angle",
+          "value": "Slightly elevated angle"
+        }
+      ]
+    },
+    {
+      "id": "framing",
+      "label": "Framing",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Close-up portrait",
+          "value": "Close-up portrait"
+        },
+        {
+          "label": "Waist-up portrait",
+          "value": "Waist-up portrait"
+        },
+        {
+          "label": "Full-body portrait",
+          "value": "Full-body portrait"
+        }
+      ]
+    },
+    {
+      "id": "perspective",
+      "label": "Perspective",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Natural perspective",
+          "value": "Natural perspective"
+        },
+        {
+          "label": "Cinematic portrait perspective",
+          "value": "Cinematic portrait perspective"
+        }
+      ]
+    },
+    {
+      "id": "art_style",
+      "label": "Art style",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Detailed anime illustration",
+          "value": "Detailed anime illustration"
+        },
+        {
+          "label": "Retro anime",
+          "value": "Retro anime"
+        },
+        {
+          "label": "Painterly anime",
+          "value": "Painterly anime"
+        },
+        {
+          "label": "Modern anime key visual",
+          "value": "Modern anime key visual"
+        }
+      ]
+    },
+    {
+      "id": "shading_style",
+      "label": "Shading style",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Soft cel shading",
+          "value": "Soft cel shading"
+        },
+        {
+          "label": "Painterly shading",
+          "value": "Painterly shading"
+        },
+        {
+          "label": "Clean cel shading",
+          "value": "Clean cel shading"
+        }
+      ]
+    },
+    {
+      "id": "detail_level",
+      "label": "Detail level",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Highly detailed",
+          "value": "Highly detailed"
+        },
+        {
+          "label": "Minimal clean linework",
+          "value": "Minimal clean linework"
+        }
+      ]
+    },
+    {
+      "id": "time_of_day",
+      "label": "Time of day",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Golden hour",
+          "value": "Golden hour"
+        },
+        {
+          "label": "Night",
+          "value": "Night"
+        },
+        {
+          "label": "Morning",
+          "value": "Morning"
+        }
+      ]
+    },
+    {
+      "id": "weather",
+      "label": "Weather",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Clear sky",
+          "value": "Clear sky"
+        },
+        {
+          "label": "Gentle rain",
+          "value": "Gentle rain"
+        },
+        {
+          "label": "Snowfall",
+          "value": "Snowfall"
+        }
+      ]
+    },
+    {
+      "id": "lighting",
+      "label": "Lighting",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Soft cinematic lighting",
+          "value": "Soft cinematic lighting"
+        },
+        {
+          "label": "Warm ambient lighting",
+          "value": "Warm ambient lighting"
+        },
+        {
+          "label": "Moonlit rim lighting",
+          "value": "Moonlit rim lighting"
+        }
+      ]
+    },
+    {
+      "id": "mood",
+      "label": "Mood",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Cozy and serene",
+          "value": "Cozy and serene"
+        },
+        {
+          "label": "Sophisticated and mysterious",
+          "value": "Sophisticated and mysterious"
+        },
+        {
+          "label": "Dreamy and romantic",
+          "value": "Dreamy and romantic"
+        }
+      ]
+    },
+    {
+      "id": "color_palette",
+      "label": "Color palette",
+      "template": "{value}",
+      "options": [
+        {
+          "label": "Warm burgundy and cream",
+          "value": "Warm burgundy and cream"
+        },
+        {
+          "label": "Black and gold",
+          "value": "Black and gold"
+        },
+        {
+          "label": "Pastel lavender",
+          "value": "Pastel lavender"
+        },
+        {
+          "label": "Cool blue and silver",
+          "value": "Cool blue and silver"
+        }
+      ]
+    }
+  ],
+  "appId": "com.waifuprompter.dataset",
+  "schemaVersion": 1
+}

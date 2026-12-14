@@ -8,6 +8,8 @@
 6. Desktop Glass adjusts opacity. Website glass styling is automatic. Theme and layout preferences stay on this device.
 7. Browser data is tied to the browser profile and origin; clearing site data can erase it. Private browsing may not retain it. Export important datasets and presets.
 
+- Open Templates to browse official datasets offline. Refresh for community templates, preview and import a copy; imported templates stay in Data Manager. Use Submit your template for GitHub contribution instructions.
+
 # Better image practices
 
 - Start with a clear subject, pose, outfit, setting, lighting and composition. Avoid contradictory choices.

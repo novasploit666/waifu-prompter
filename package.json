@@ -1,15 +1,19 @@
 {
   "name": "waifu-prompter",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",
     "build": "tauri build",
-    "sync:data": "node scripts/sync-data.mjs && node scripts/sync-help.mjs",
+    "sync:data": "node scripts/sync-data.mjs && node scripts/sync-help.mjs && node scripts/sync-templates.mjs",
     "predev": "npm run sync:data",
     "prebuild": "npm run sync:data",
-    "test": "node --test tests/*.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "android:prepare": "npm run sync:data && node scripts/prepare-android.mjs",
+    "android:dev": "npm run android:prepare && tauri android dev",
+    "android:build": "npm run android:prepare && tauri android build --apk",
+    "validate:templates": "node scripts/validate-templates.mjs"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0"

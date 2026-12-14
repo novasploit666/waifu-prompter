@@ -1,7 +1,9 @@
 # Architecture
 
-The HTML/CSS interface delegates events to app.mjs. engine.mjs contains shared prompt assembly, validation, randomization and preset matching. datasets.mjs routes storage to the desktop or browser adapter; some recovery and UI orchestration remains in app.mjs.
+The shared frontend lives in `ui/`. `engine.mjs` validates datasets and assembles prompts; `app.mjs` coordinates the UI. `datasets.mjs` selects the native Tauri adapter or browser adapter. `templates.mjs` uses `template-provider.mjs` to load bundled and remote catalogs, verify checksums and import independent local copies.
 
-Desktop: Tauri invokes Rust commands for JSON files, backups and recovery. In-process serialization does not prevent independent process conflicts. Browser: IndexedDB stores datasets/backups/recovery, with legacy localStorage migration. Preferences, presets and history remain in localStorage. No cross-device sync exists.
+The desktop entry point (`main.rs`) delegates to `lib.rs`, which owns native dataset commands and application initialization. `platform.rs` isolates desktop window setup. Android uses the same library with a Kotlin document and clipboard bridge. Windows uses native dialogs and WebView2; Linux uses WebKitGTK.
 
-Root data.json is canonical; sync-data.mjs generates ui/data.json. The service worker caches web assets, not a cloud copy of personal data. Native Wayland stacking and blur are compositor-dependent. See ROADMAP.md for unresolved reliability and runtime issues.
+Native datasets use Tauri's application configuration directory. Unix uses flock and Windows uses the standard library file lock alongside an in-process mutex. Browser datasets use IndexedDB. Native and browser presets/history also use IndexedDB; selections, locks and preferences use localStorage. External Android document exports are not guaranteed atomic. There is no automatic device synchronization.
+
+Root `data.json`, `templates/`, `PROMPT.md` and `docs/USAGE.md` are canonical sources. `npm run sync:data` generates frontend copies. The service worker caches web assets. Platform compatibility and storage preservation must be verified using [QA.md](QA.md).

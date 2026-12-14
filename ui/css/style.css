@@ -46,3 +46,18 @@ html:not(.web) .category-grid,html:not(.web) .compact .category-grid{grid-templa
 .header-actions{min-width:0;overflow-x:auto;scrollbar-width:thin}#help{min-width:32px;font-weight:bold}
 #helpDialog{width:min(780px,96vw);max-height:90vh;max-height:90dvh;overflow:auto}.help-heading{display:flex;align-items:center;justify-content:space-between;gap:8px;position:sticky;top:0;background:var(--popup);z-index:2}.help-heading h2{font-size:18px}.help-prompt{margin:12px 0;border:1px solid var(--border);border-radius:10px;padding:10px}.help-prompt textarea{min-height:180px;white-space:pre-wrap}.help-prompt summary{cursor:pointer;padding:8px}.help-prompt button{margin-top:6px}.help-prompt p{overflow-wrap:anywhere}
 @media(max-width:599px){#helpDialog{width:100%;max-width:none;max-height:95dvh}.header-actions{margin-left:0}.web .header-actions button{min-height:40px}}
+
+/* Native Android: opaque base, touch targets and keyboard-safe viewport. */
+.android{--glass:1!important;background:var(--bg)}
+.android body{height:100dvh;min-height:0}
+.android button,.android select,.android .compact .choice-button{min-height:44px}
+.android input,.android textarea{font-size:16px}
+.android .choice-popup{inset:auto 8px 8px!important;width:min(560px,calc(100vw - 16px))!important;max-height:55dvh!important;margin-inline:auto}
+.android .choice-popup input{position:sticky;top:0;background:var(--popup);z-index:1}
+.android header{padding-top:max(12px,env(safe-area-inset-top))}
+.android footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.android .row>*{min-width:0}
+@media(max-width:599px){.android #manager{width:100%;max-width:none;height:100dvh;max-height:100dvh;margin:0;border-radius:0}.android .searchline{flex-wrap:wrap}.android .searchline input{flex-basis:100%}}
+
+/* Shared template library */
+#templateDialog{width:min(95%,850px);max-width:850px;max-height:90dvh}#templateDialog h3{margin:0 0 6px;font-size:15px}#templateDialog p{margin:6px 0;overflow-wrap:anywhere}#templateDialog label{margin-top:10px}.template-actions{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.template-actions button{flex:1 1 auto;min-height:40px}.template-actions button[aria-pressed=true]{outline:2px solid var(--focus)}#templateList{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px}.template-card,#templatePreview{border:1px solid var(--border);border-radius:12px;padding:12px;background:var(--control);min-width:0}#templatePreview{margin:12px 0}#templatePreview details{padding:6px 0}#templateStatus,.template-note{color:var(--muted);overflow-wrap:anywhere;font-size:12px}#templateSubmit{margin-top:12px;width:100%}@media(max-width:599px){#templateDialog{width:100%;max-height:95dvh}.template-actions button{min-height:44px}#searchBar>.row{flex-wrap:wrap}#searchBar>.row>button{flex:1 1 42%}}

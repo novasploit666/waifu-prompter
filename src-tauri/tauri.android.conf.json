@@ -1,0 +1,4 @@
+{
+  "app": {"windows": [{"label":"main","title":"Waifu Prompter","transparent":false}]},
+  "bundle": {"icon":["icons/icon.png"],"android":{"minSdkVersion":26}}
+}

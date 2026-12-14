@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {validateCatalog,validateTemplate,JsonTemplateProvider,importTemplate,readBytes} from '../ui/js/template-provider.mjs';
+const root=new URL('../templates/',import.meta.url),read=p=>readFile(new URL(p,root));
+const catalog=JSON.parse(await read('index.json')),entry=catalog.templates[0],data=JSON.parse(await read(entry.path));
+const clone=x=>JSON.parse(JSON.stringify(x));
+test('six official templates validate and bundled copies match exactly',async()=>{assert.equal(validateCatalog(catalog).templates.length,6);for(const t of catalog.templates){const b=await read(t.path);assert.equal(createHash('sha256').update(b).digest('hex'),t.sha256);validateTemplate(JSON.parse(b));assert.deepEqual(await readFile(new URL('../ui/templates/'+t.path,import.meta.url)),b)}});
+test('catalog rejects duplicate IDs, unsafe paths and invalid hashes',()=>{for(const patch of [{path:'official/../waifu.json'},{path:'https://evil.test/x.json'},{sha256:'bad'},{kind:'community'},{id:null}])assert.throws(()=>validateCatalog({schemaVersion:1,templates:[{...entry,...patch}]}));assert.throws(()=>validateCatalog({schemaVersion:1,templates:[entry,entry]}))});
+test('provider fetches valid JSON and rejects altered bytes',async()=>{const provider=new JsonTemplateProvider('https://example.test/',async url=>new Response(await read(url.pathname.slice(1))));assert.deepEqual(await provider.catalog(),catalog);assert.deepEqual(await provider.dataset(entry),data);const bad=new JsonTemplateProvider('https://example.test/',async()=>new Response('{}'));await assert.rejects(bad.dataset(entry),/checksum mismatch/)});
+test('oversized and failed requests are rejected',async()=>{await assert.rejects(readBytes('https://example.test',2,async()=>new Response('abc')),/too large/);await assert.rejects(readBytes('https://example.test',100,async()=>new Response('',{status:404})),/404/)});
+test('template import uses create-only storage and preserves original dataset',async()=>{const writes=[];const storage={names:async()=>[],persist:async(...args)=>writes.push(args)};const before=clone(data);assert.equal(await importTemplate(entry,data,storage),'template-waifu.json');assert.deepEqual(data,before);assert.equal(writes[0][2],true);assert.equal(writes[0][3],null);assert.equal(writes[0][1].templateSource.id,'waifu');await assert.rejects(importTemplate(entry,data,{...storage,names:async()=>['TEMPLATE-WAIFU.JSON']}),/already exists/);assert.equal(writes.length,1)});
+test('invalid template schema and empty dropdowns rejected',()=>{assert.throws(()=>validateTemplate({...data,dropdowns:[]}));assert.throws(()=>validateTemplate({...data,dropdowns:[{...data.dropdowns[0],options:[]}]}))});
