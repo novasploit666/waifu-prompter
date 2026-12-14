@@ -1,0 +1,46 @@
+name: Prepare draft release
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing tested version tag (v1.0.0)
+        required: true
+        type: string
+      run_id:
+        description: Successful Build AppImage workflow run ID
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: draft-release
+  cancel-in-progress: false
+jobs:
+  draft:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.tag }}
+      - name: Verify tag and build provenance
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          RUN_ID: ${{ inputs.run_id }}
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          test "$TAG" = "v$(node -p 'require("./package.json").version')"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .ref)" = "refs/tags/$TAG"
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID" > run.json
+          jq -e --arg sha "$(git rev-parse HEAD)" '.conclusion == "success" and .head_sha == $sha and .path == ".github/workflows/appimage.yml"' run.json
+          gh run download "$RUN_ID" --name waifu-appimage --dir release-assets
+          cd release-assets
+          sha256sum -c SHA256SUMS
+      - name: Create draft only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        run: gh release create "$TAG" release-assets/*.AppImage release-assets/SHA256SUMS --verify-tag --draft --title "Waifu Prompter $TAG" --notes-file CHANGELOG.md

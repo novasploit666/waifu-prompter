@@ -5,7 +5,11 @@
   "scripts": {
     "tauri": "tauri",
     "dev": "tauri dev",
-    "build": "tauri build"
+    "build": "tauri build",
+    "sync:data": "node scripts/sync-data.mjs && node scripts/sync-help.mjs",
+    "predev": "npm run sync:data",
+    "prebuild": "npm run sync:data",
+    "test": "node --test tests/*.test.mjs"
   },
   "devDependencies": {
     "@tauri-apps/cli": "^2.0.0"

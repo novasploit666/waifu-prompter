@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {validate,buildPrompt,randomSelections,migrate,clone} from '../ui/js/engine.mjs';
+const d=JSON.parse(readFileSync(new URL('../ui/data.json',import.meta.url)));
+test('bundled schema',()=>assert.equal(validate(d).dropdowns.length,35));
+test('empty selections',()=>assert.equal(buildPrompt(d,{}),[d.prefix,d.suffix].filter(x=>x.trim()).join(d.separator)));
+test('outfit conflict',()=>{const s={full_outfit:'0',upper_outfit:'0',lower_outfit:'0'};assert.equal(buildPrompt(d,s),buildPrompt(d,{full_outfit:'0'}))});
+test('random outfit conflict',()=>{for(const n of [.1,.9]){const s=randomSelections(d,()=>n);assert.ok(s.full_outfit===undefined||(s.upper_outfit===undefined&&s.lower_outfit===undefined))}});
+test('duplicate IDs rejected',()=>assert.throws(()=>validate({...d,dropdowns:[d.dropdowns[0],d.dropdowns[0]]})));
+test('legacy migration',()=>{const x=clone(d);delete x.appId;delete x.schemaVersion;assert.equal(validate(migrate(x)).schemaVersion,1)});
+test('literal replacement',()=>{const x={...d,dropdowns:[{id:'x',template:'{value}',options:[{value:'$&'}]}],prefix:'',suffix:''};assert.equal(buildPrompt(x,{x:'0'}),'$&')});
+
+import {randomLocked,snapshot,resolveSnapshot,validatePreset} from '../ui/js/engine.mjs';
+test('locked option and empty lock preserved',()=>{const s=randomLocked(d,{hair_color:'0'},['hair_color','eye_color'],()=>.9);assert.equal(s.hair_color,'0');assert.equal(s.eye_color,undefined)});
+test('locked full outfit wins',()=>{const s=randomLocked(d,{full_outfit:'0'},['full_outfit'],()=>.1);assert.equal(s.full_outfit,'0');assert.equal(s.upper_outfit,undefined)});
+test('locked separate outfit wins',()=>{const s=randomLocked(d,{upper_outfit:'0'},['upper_outfit'],()=>.9);assert.equal(s.upper_outfit,'0');assert.equal(s.full_outfit,undefined)});
+test('conflicting locks rejected',()=>assert.throws(()=>randomLocked(d,{full_outfit:'0',upper_outfit:'0'},['full_outfit','upper_outfit'])));
+test('preset survives option reorder',()=>{const items=snapshot(d,{hair_color:'0'});const next=clone(d);next.dropdowns.find(f=>f.id==='hair_color').options.reverse();const r=resolveSnapshot(next,items);assert.equal(r.missing.length,0);assert.deepEqual(snapshot(next,r.selections),items)});
+test('missing preset option reported',()=>assert.deepEqual(resolveSnapshot(d,[{id:'absent',label:'x',value:'x'}]).missing,['absent']));
+test('invalid preset rejected',()=>assert.throws(()=>validatePreset({version:1})));

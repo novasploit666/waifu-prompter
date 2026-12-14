@@ -1,7 +1,5 @@
 # Contributing
 
-Open an issue for substantial changes. Create a feature branch, keep changes focused, and describe testing in your pull request.
+Open an issue before substantial changes. Use a focused branch and pull request; explain the problem, solution and tests. Follow README prerequisites, run `npm ci`, `npm run sync:data`, `npm test` and `cargo check --locked --manifest-path src-tauri/Cargo.toml`.
 
-Run `npm install` and `npm run dev` using the prerequisites in README.md. Test prompt assembly, empty selections, JSON import/export, persistence and narrow window layout when relevant. Test native pinning on your desktop if modifying window behavior.
-
-Keep the starter data.json and embedded browser defaults synchronized when changing the default dataset. Commit dependency lockfiles when generated or updated. Never commit credentials, personal configuration exports or build outputs.
+Edit canonical root data.json, not generated ui/data.json. Test desktop and browser paths when changing shared code. Follow DEBUGGING.md for manual checks. Never commit personal datasets, prompts, secrets or build outputs. Keep lockfiles in sync. Contributions are under the MIT license; preserve existing copyright notices.

@@ -1,0 +1,36 @@
+name: Build AppImage
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: dtolnay/rust-toolchain@stable
+      - run: sudo apt-get update && sudo apt-get install -y libwebkit2gtk-4.1-dev libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev libfuse2 patchelf
+      - run: npm ci
+      - run: npm test
+      - run: cargo check --locked --manifest-path src-tauri/Cargo.toml
+      - run: npm run build -- --bundles appimage
+      - name: Package verified artifact names
+        shell: bash
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(src-tauri/target/release/bundle/appimage/*.AppImage)
+          test "${#files[@]}" -eq 1
+          version=$(node -p 'require("./package.json").version')
+          mkdir release-assets
+          cp "${files[0]}" "release-assets/Waifu-Prompter-${version}-x86_64.AppImage"
+          cd release-assets
+          sha256sum *.AppImage > SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: waifu-appimage
+          path: release-assets/
+          if-no-files-found: error

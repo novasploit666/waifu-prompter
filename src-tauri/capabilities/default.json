@@ -1,1 +1,1 @@
-{"identifier": "default", "windows": ["main"], "permissions": ["core:default", "core:window:allow-set-always-on-top"]}
+{"identifier": "default", "windows": ["main"], "permissions": ["core:default"]}
