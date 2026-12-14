@@ -1,5 +1,5 @@
 import {readFile,writeFile} from 'node:fs/promises';
-const read=p=>readFile(new URL('../'+p,import.meta.url),'utf8');
+const read=async p=>(await readFile(new URL('../'+p,import.meta.url),'utf8')).replace(/\r\n?/g,'\n');
 const manual=await read('docs/USAGE.md'),prompts=await read('PROMPT.md');
 const helpSections=manual.split(/^# /m).filter(Boolean).map(s=>{const [title,...lines]=s.trim().split('\n');return {title,lines:lines.filter(l=>l.trim()).map(l=>l.replace(/^(?:\d+\. |- )/,''))}});
 const promptSections=[...prompts.matchAll(/^## (.+)\n[\s\S]*?^````text\n([\s\S]*?)^````/gm)].map(m=>({title:m[1],text:m[2].trim()}));
